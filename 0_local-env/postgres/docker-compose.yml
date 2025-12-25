@@ -1,0 +1,14 @@
+services:
+  did-postgres:
+    image: postgis/postgis:16-3.5
+    restart: always
+    container_name: mca-postgres
+    ports:
+      - "55432:5432"
+    environment:
+      POSTGRES_USER: mcauser
+      POSTGRES_PASSWORD: dM3kx0WzVmlPBejp4tySmVyqtzUCv9SX
+      POSTGRES_DB: mcadb
+      TZ: Asia/Seoul
+    volumes:
+      - C:/postgres/liar:/var/lib/postgresql/data

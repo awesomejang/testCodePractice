@@ -1,0 +1,12 @@
+rootProject.name = 'mca'
+
+include 'core'
+
+include 'domain:rds-core'
+include 'domain:rds-domain'
+include 'domain:redis-core'
+include 'domain:redis-domain'
+
+include 'clients:liar-mca-s3-client'
+
+include 'service-app'

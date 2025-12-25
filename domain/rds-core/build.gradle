@@ -1,0 +1,26 @@
+jar {
+    enabled = true
+}
+
+dependencies {
+    // core 모듈 의존
+    api project(':core')
+
+    // Spring Data JPA 기본 의존성
+    api 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Database Drivers (필요한 것만 선택)
+//    runtimeOnly 'com.mysql:mysql-connector-j'
+    // runtimeOnly 'org.postgresql:postgresql'
+    runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // Connection Pool
+    implementation 'com.zaxxer:HikariCP'
+
+    // QueryDSL (선택사항)
+
+
+    // DB 설정 관련
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+}

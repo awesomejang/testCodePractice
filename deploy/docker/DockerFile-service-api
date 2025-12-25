@@ -1,0 +1,43 @@
+# 런타임 이미지 (단일 스테이지)
+FROM openjdk:21-jdk-slim
+
+# 시스템 패키지 업데이트 및 필수 도구 설치
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    curl \
+    procps \
+    net-tools \
+    lsof \
+    htop \
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get clean
+
+# 비루트 사용자 생성 및 권한 설정
+RUN addgroup --system javauser && \
+    adduser --system --no-create-home --ingroup javauser javauser && \
+    mkdir -p /app/logs && \
+    chown -R javauser:javauser /app
+
+# 작업 디렉토리 설정
+WORKDIR /app
+
+# CI에서 빌드된 JAR 파일 복사
+COPY --chown=javauser:javauser service-app/build/libs/*.jar /app/application.jar
+
+# 포트 노출 (ECS에서 사용할 포트)
+EXPOSE 8080
+
+# 환경 변수 설정 (기본값)
+ENV SPRING_PROFILES_ACTIVE=prod \
+    TZ=Asia/Seoul \
+    JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0"
+
+# 헬스체크 추가
+HEALTHCHECK --interval=30s --timeout=3s --start-period=60s --retries=3 \
+    CMD curl -f http://localhost:8080/actuator/health || exit 1
+
+# 비루트 사용자로 전환
+USER javauser
+
+# 애플리케이션 실행
+CMD ["sh", "-c", "java $JAVA_OPTS -Duser.timezone=Asia/Seoul -jar /app/application.jar"]

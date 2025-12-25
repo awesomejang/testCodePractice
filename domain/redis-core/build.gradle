@@ -1,0 +1,13 @@
+dependencies {
+    implementation project(':core')
+
+    // Spring Data Redis
+    api 'org.springframework.boot:spring-boot-starter-data-redis'
+
+    // Lettuce (기본 Redis 클라이언트)
+    api 'io.lettuce:lettuce-core'
+
+    // Redis에서 Jackson 직렬화 사용시
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+}

@@ -1,0 +1,81 @@
+server:
+  port: 8080
+  error:
+    whitelabel:
+      enabled: false
+  servlet:
+    context-path: /
+  tomcat:
+    max-swallow-size: 50MB
+spring:
+  application:
+    name: service-app
+  jpa:
+    generate-ddl: false
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: none
+        show_sql: false
+        jdbc:
+          batch_size: 500
+        default_batch_fetch_size: 100
+    open-in-view: false
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  web:
+    resources:
+      add-mappings: false
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 100
+        one-indexed-parameters: true
+    redis:
+      repositories:
+        enabled: false
+      port: 6380
+      host: mca-redis
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 10
+          min-idle: 5
+          max-wait: 2000ms
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui
+    enabled: true
+    operationsSorter: method
+    tagsSorter: alpha
+    display-request-duration: true
+  use-fqn: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env,beans,mappings,configprops
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+
+auth:
+  jwt:
+    type: Bearer
+    secret: FsUfiRzHVJiTYdbVDNwS7zn6QTX80M9L
+    access-token-expiry-in-ms: 3600000
+    refresh-expiry-in-days: 14

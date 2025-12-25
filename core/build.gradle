@@ -1,0 +1,13 @@
+jar {
+    enabled = true
+}
+
+dependencies {
+    // 필요한 경우 유틸리티 라이브러리만 추가
+    implementation 'org.apache.commons:commons-lang3:3.18.0'
+    implementation 'org.apache.commons:commons-collections4:4.4'
+
+    // JSON 처리가 필요한 경우
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+}
